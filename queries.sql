@@ -32,3 +32,40 @@ WHERE
     )
 ORDER BY
     e.id ASC;
+
+-- Query 3: Available tech events
+SELECT
+    e.id AS event_id,
+    e.title,
+    e.available_seats,
+    e.price
+FROM
+    events AS e
+WHERE
+    e.category = 'tech'
+    AND e.available_seats > 0
+    AND e.date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
+ORDER BY
+    e.date ASC,
+    e.id ASC;
+
+-- Query 4: Ticket sales and revenue
+SELECT
+    e.id AS event_id,
+    e.title,
+    COUNT(*) AS confirmed_bookings,
+    SUM(b.tickets_booked) AS tickets_sold,
+    SUM(b.total_price) AS revenue
+FROM
+    events AS e
+    INNER JOIN bookings AS b ON b.event_id = e.id
+WHERE
+    b.status = 'confirmed'
+GROUP BY
+    e.id,
+    e.title
+HAVING
+    COUNT(*) > 2
+ORDER BY
+    revenue DESC,
+    e.id ASC;
