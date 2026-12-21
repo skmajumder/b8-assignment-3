@@ -22,15 +22,48 @@ The database has three tables: `users`, `events`, and `bookings`.
 
 ### `users`
 
-Stores attendee and organizer accounts. Each user has an automatically generated `id`, name, unique email address, and hashed password. The `role` field is restricted to `attendee` or `organizer` and defaults to `attendee`. Both timestamp fields are populated automatically.
+Stores attendee and organizer accounts.
+
+**Attributes:**
+
+- `id` (Primary Key, auto-generated)
+- `name` (required)
+- `email` (required, unique)
+- `password` (required, hashed)
+- `role` (`attendee` or `organizer`, default `attendee`)
+- `created_at`, `updated_at` (automatically populated timestamps)
 
 ### `events`
 
-Stores each event's title, description, category, date and time, location, seat capacity, availability, and ticket price. `organizer_id` references `users.id`, linking every event to its organizer. Capacity must be positive, available seats must stay between zero and capacity, and price may be zero but cannot be negative. Event titles are not unique, so different events can share a title.
+Stores event details, scheduling, venue, capacity, price, and organizer information.
+
+**Attributes:**
+
+- `id` (Primary Key, auto-generated)
+- `title` (required; not unique, so events may share a title)
+- `description` (required)
+- `category` (required)
+- `date` (required, date and time)
+- `location` (required)
+- `total_seats` (required, greater than zero)
+- `available_seats` (required, between zero and `total_seats`; starts equal to capacity)
+- `price` (required, zero or more, stored to two decimal places)
+- `organizer_id` (Foreign Key referencing `users.id`)
+- `created_at`, `updated_at` (automatically populated timestamps)
 
 ### `bookings`
 
-Stores each booking's event, user, ticket quantity, total price, status, and timestamps. `attendee_id` references `users.id`, and `event_id` references `events.id`. A booking must contain at least one ticket and starts as `confirmed`; it may later be `cancelled`. Repeat bookings by the same user for the same event are allowed. The stored total preserves the price paid when the booking was made.
+Stores each user's ticket booking for an event, including its quantity, price, and status.
+
+**Attributes:**
+
+- `id` (Primary Key, auto-generated)
+- `event_id` (Foreign Key referencing `events.id`)
+- `attendee_id` (Foreign Key referencing `users.id`)
+- `tickets_booked` (required, at least one)
+- `total_price` (required, zero or more; fixed at booking time)
+- `status` (`confirmed` or `cancelled`, default `confirmed`)
+- `created_at`, `updated_at` (automatically populated timestamps)
 
 ## Table Relationships
 
@@ -59,4 +92,4 @@ The query output aliases and sort rules match the assignment requirements. Sampl
 
 ## Viva Video
 
-[View the Viva questions](https://drive.google.com/drive/folders/1dgwiFsrYIPAH7HXD1tYYtba_-dPhlFVt?usp=drive_link)
+[Viva video link](https://drive.google.com/drive/folders/1dgwiFsrYIPAH7HXD1tYYtba_-dPhlFVt?usp=drive_link)
