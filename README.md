@@ -59,6 +59,4 @@ The query output aliases and sort rules match the assignment requirements. Sampl
 
 ## Viva Video
 
-Add the publicly accessible link to the four viva answers here after recording:
-
-`[Viva video link]`
+[View the Viva questions](https://drive.google.com/drive/folders/1dgwiFsrYIPAH7HXD1tYYtba_-dPhlFVt?usp=drive_link)
