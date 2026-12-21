@@ -44,7 +44,7 @@ Attendance is many-to-many: a user can attend many events, and an event can have
 
 ## ERD
 
-[View the EventHive ERD](https://drawsql.app/teams/shuvo-workspace/diagrams/eventhive-erd)
+[View the EventHive ERD](https://drawsql.app/teams/shuvo-workspace/diagrams/eventhive-erd-2)
 
 ## SQL Queries
 
