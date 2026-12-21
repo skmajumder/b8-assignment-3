@@ -1,3 +1,7 @@
+-- BookNest EventHive · queries.sql
+-- Database: PostgreSQL
+-- Tables used: users, events, bookings
+
 -- Query 1: Booking history
 SELECT
     b.id AS booking_id,
